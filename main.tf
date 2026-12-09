@@ -15,3 +15,17 @@ resource "docker_network" "app_network" {
   name   = "terraform-lab-network"
   driver = "bridge"
 }
+
+resource "docker_container" "nginx" {
+  name  = "terraform-lab-nginx"
+  image = "nginx:alpine"
+
+  ports {
+    internal = 80
+    external = 8088
+  }
+
+  networks_advanced {
+    name = docker_network.app_network.name
+  }
+}
