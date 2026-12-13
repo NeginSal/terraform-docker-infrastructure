@@ -12,7 +12,7 @@ provider "docker" {
 }
 
 resource "docker_network" "app_network" {
-  name   = "terraform-lab-network"
+  name   = local.network_name
   driver = "bridge"
 }
 
