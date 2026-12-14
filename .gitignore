@@ -17,3 +17,6 @@ override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
+
+# Terraform state backups
+*.tfstate.before-module

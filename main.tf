@@ -16,16 +16,12 @@ resource "docker_network" "app_network" {
   driver = "bridge"
 }
 
-resource "docker_container" "nginx" {
-  name  = var.container_name
-  image = var.container_image
+module "nginx" {
+  source = "./modules/nginx"
 
-  ports {
-    internal = var.internal_port
-    external = var.external_port
-  }
-
-  networks_advanced {
-    name = docker_network.app_network.name
-  }
+  container_name  = var.container_name
+  container_image = var.container_image
+  internal_port   = var.internal_port
+  external_port   = var.external_port
+  network_name    = docker_network.app_network.name
 }
